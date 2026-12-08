@@ -5,17 +5,28 @@ utilisateur = {
     'courriel': 'karl@email.com'
 }
 def saisir_infos(user):
-    nom = user['nom'].strip().lower()
-    prenom = user['prenom'].strip().lower()
-    age = user['age']
-    courriel = user['courriel'].strip().lower()
-    return nom, prenom, age, courriel
+    user['nom'] = input("Entrez votre nom : ").strip().lower()
+    user['prenom'] = input("Entrez votre prénom : ").strip().lower()
+
+    while True:
+        try:
+            age = int(input("Entrez votre âge : "))
+            if age <= 0:
+                print("L'âge doit être positif.")
+            else:
+                user['age'] = age
+                break
+        except ValueError:
+            print("Veuillez entrer un âge valide.")
+
+    user['courriel'] = input("Entrez votre adresse courriel : ").strip().lower()
+
+    return user
 def afficher_infos(user):
-    nom, prenom, age, courriel = saisir_infos(user)
-    print(f'votre nom d utilisateur est: { nom } ')
-    print(f"votre prenom d utilisateur est: { prenom } ")
-    print(f"votre age d utilisateur est: { age } ")
-    print(f'votre adresse courriel est: { courriel } ')
+    print(f'votre nom d utilisateur est: { user["nom"] } ')
+    print(f"votre prenom d utilisateur est: { user['prenom'] } ")
+    print(f"votre age d utilisateur est: { user['age'] } ")
+    print(f'votre adresse courriel est: { user["courriel"] } ')
 def modifier_infos(user):
     ops = True
     while ops:
