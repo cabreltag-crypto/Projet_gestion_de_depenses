@@ -5,9 +5,21 @@ utilisateur = {
     'courriel': 'karl@email.com'
 }
 def saisir_infos(user):
-    user['nom'] = input("Entrez votre nom : ").strip().lower()
-    user['prenom'] = input("Entrez votre prénom : ").strip().lower()
+    while True:
+        nom = input("Entrez votre nom : ").strip().lower()
+        if not  nom.replace(" ","").isalnum() or nom.isnumeric():
+            print("Le nom doit etre alphanumerique.")
+        else:
+            user['nom'] = nom
+            break
 
+    while True:
+        prenom = input("Entrez votre prenom : ").strip().lower()
+        if not prenom.replace(" ", "").isalnum() or prenom.isnumeric():
+            print("Le prenom doit etre alphanumerique.")
+        else:
+            user['prenom'] = prenom
+            break
     while True:
         try:
             age = int(input("Entrez votre âge : "))
@@ -19,9 +31,16 @@ def saisir_infos(user):
         except ValueError:
             print("Veuillez entrer un âge valide.")
 
-    user['courriel'] = input("Entrez votre adresse courriel : ").strip().lower()
-
+    while True:
+        courriel = input("Entrez votre courriel : ").strip().lower()
+        if  "@" not in courriel or "." not in courriel :
+            print("Le courriel doit contenir un '@' et un '.' ")
+        else:
+            user['courriel'] = courriel
+            break
     return user
+
+
 def afficher_infos(user):
     print(f'votre nom d utilisateur est: { user["nom"] } ')
     print(f"votre prenom d utilisateur est: { user['prenom'] } ")
@@ -47,32 +66,44 @@ def modifier_infos(user):
             continue
 
         if choix == 1:
-            new_nom = input("entrez votre nouveau  nom d'utilisateur: ")
-            if not new_nom.isalpha() or not new_nom.isalnum():
-                print('le nom doit etre soit numerique soit alphanumerique ')
-            else:
-                user['nom'] = new_nom
-                print('nom modifie avec succes')
+            while True:
+                new_nom = input("Entrez votre nouveau nom : ").strip().lower()
+                if not new_nom.replace(" ", "").isalnum() or new_nom.isnumeric():
+                    print("Le nom doit etre alphanumerique.")
+                else:
+                    user['nom'] = new_nom
+                    break
+                print('nom  d utilisateur modifie avec succes')
         elif choix == 2:
-            new_prenom = input("entrez votre nouveau prenom d'utilisateur: ")
-            if not new_prenom.isalpha() or not new_prenom.isalnum():
-                print('le prenom doit etr enumerique ou alphanumerique')
-            else:
-                user['prenom'] = new_prenom
+            while True:
+                new_prenom = input("Entrez votre nouveau prenom : ").strip().lower()
+                if not new_prenom.replace(" ", "").isalnum() or new_prenom.isnumeric():
+                    print("Le prenom doit etre alphanumerique.")
+                else:
+                    user['prenom'] = new_prenom
+                    break
                 print('prenom modifie avec succes')
         elif choix == 3:
-            new_age = input("entrez votre age d'utilisateur: ")
-            if not new_age.isdigit() or not new_age.isnumeric():
-                print('l age doit etre soit numerique')
-            else:
-                user['age'] = int(new_age)
+            while True:
+                try:
+                    new_age = int(input("Entrez votre âge : "))
+                    if new_age <= 0:
+                        print("L'âge doit être positif.")
+                    else:
+                        user['age'] = new_age
+                        break
+                except ValueError:
+                    print("Veuillez entrer un âge valide.")
+
                 print('age modifie avec succes')
         elif choix == 4:
-            new_email =input("entrez votre nouveau email d'utilisateur: ")
-            if not new_email.isalpha() or not new_email.isalnum() and '@' not in new_email:
-                print('cette adresse est invalide')
-            else:
-                user['email'] = new_email
+            while True:
+                courriel = input("Entrez votre courriel : ").strip().lower()
+                if "@" not in courriel or "." not in courriel:
+                    print("Le courriel doit contenir un '@' et un '.' ")
+                else:
+                    user['courriel'] = courriel
+                    break
                 print('adresse modifie avec succes')
         else:
             print(f"Aurevoir {user['nom']} ")
