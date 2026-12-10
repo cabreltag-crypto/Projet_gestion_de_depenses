@@ -102,21 +102,56 @@ def filtrer_par_periode(list_depenses, date_debut, date_fin):
 
     return depenses_trouvees
 
-list_depenses = [
-    {
-        "numero": 1,
-        "montant": 45.50,
-        "categorie": "Transport",
-        "date": "2026-12-01",
-        "description": "Essence"
-    },
-    {
-        "numero": 2,
-        "montant": 25.00,
-        "categorie": "Alimentation",
-        "date": "2026-12-02",
-        "description": "Courses"
-    }
-]
+# statistiques
+def montant_total_depenses(list_depenses):
+    total = 0
 
-print(filtrer_par_categorie(list_depenses,'alimentation'))
+    for depense in list_depenses:
+        total += depense['montant']
+
+    return total
+def depense_moyenne(list_depenses):
+    if not list_depenses:
+        return 0
+
+    total = montant_total_depenses(list_depenses)
+
+    return total / len(list_depenses)
+def depense_plus_elevee(list_depenses):
+    if not list_depenses:
+        return None
+
+    depense_max = list_depenses[0]
+
+    for depense in list_depenses:
+        if depense['montant'] > depense_max['montant']:
+            depense_max = depense
+
+    return depense_max
+def total_depenses_par_categorie(list_depenses):
+    statistiques = {}
+
+    for depense in list_depenses:
+        categorie = depense['categorie']
+        montant = depense['montant']
+
+        if categorie in statistiques:
+            statistiques[categorie] += montant
+        else:
+            statistiques[categorie] = montant
+
+    return statistiques
+
+list_depenses = [
+    {"numero": 1, "montant": 45.50, "categorie": "Transport"},
+    {"numero": 2, "montant": 25, "categorie": "Alimentation"},
+    {"numero": 3, "montant": 80, "categorie": "Transport"},
+    {"numero": 4, "montant": 15, "categorie": "Loisirs"}
+]
+print("Montant total :", montant_total_depenses(list_depenses), "$")
+
+print("Dépense moyenne :", depense_moyenne(list_depenses), "$")
+
+print("Dépense la plus élevée :", depense_plus_elevee(list_depenses))
+
+print("Total par catégorie :", total_depenses_par_categorie(list_depenses))
