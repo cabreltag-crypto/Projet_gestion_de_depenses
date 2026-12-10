@@ -70,7 +70,37 @@ def rechercher_depense(list_depenses,numero):
                 break
         if not trouve:
             print(f"la depense numero {numero} n'existe pas ")
+def filtrer_par_categorie(list_depenses, categorie):
+    depenses_trouvees = []
 
+    for depense in list_depenses:
+        if depense['categorie'].lower() == categorie.lower():
+            depenses_trouvees.append(depense)
+
+    return depenses_trouvees
+def filtrer_par_montant(list_depenses, montant_min, montant_max):
+    depenses_trouvees = []
+
+    for depense in list_depenses:
+        if montant_min <= depense['montant'] <= montant_max:
+            depenses_trouvees.append(depense)
+
+    return depenses_trouvees
+from datetime import datetime
+
+def filtrer_par_periode(list_depenses, date_debut, date_fin):
+    depenses_trouvees = []
+
+    date_debut = datetime.strptime(date_debut, "%Y-%m-%d").date()
+    date_fin = datetime.strptime(date_fin, "%Y-%m-%d").date()
+
+    for depense in list_depenses:
+        date_depense = datetime.strptime(depense['date'], "%Y-%m-%d").date()
+
+        if date_debut <= date_depense <= date_fin:
+            depenses_trouvees.append(depense)
+
+    return depenses_trouvees
 
 list_depenses = [
     {
@@ -89,4 +119,4 @@ list_depenses = [
     }
 ]
 
-rechercher_depense(list_depenses,2)
+print(filtrer_par_categorie(list_depenses,'alimentation'))
