@@ -47,6 +47,17 @@ def modifier_depense(list_depenses, numero):
     print("Aucune dépense trouvée.")
     return list_depenses
 
+def afficher_depense(list_depenses):
+    if not list_depenses:
+        print("Aucune dépense enregistrée.")
+    else:
+        for depense in list_depenses:
+            print("\n------ DÉPENSE N°", depense['numero'], "------")
+            print(f"Montant : {depense['montant']} $")
+            print(f"Catégorie : {depense['categorie']}")
+            print(f"Date : {depense['date']}")
+            print(f"Description : {depense['description']}")
+
 list_depenses = []
 
 depense = {
@@ -58,5 +69,5 @@ depense = {
 }
 
 print(ajouter_depense(list_depenses,depense))
-print(modifier_depense(list_depenses,1))
-print(list_depenses)
+#print(modifier_depense(list_depenses,1))
+print(afficher_depense(list_depenses))
