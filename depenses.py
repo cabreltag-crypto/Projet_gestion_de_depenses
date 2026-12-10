@@ -2,8 +2,51 @@ def ajouter_depense(list_depenses,depense):
     list_depenses.append(depense)
     return list_depenses
 
-def supprimer_depense(list_depenses,depense):
-    list_depenses.remove(depense)
+def supprimer_depense(list_depenses,numero):
+    for depense in list_depenses:
+        if depense['numero'] == numero:
+            list_depenses.remove(depense)
+            print("Dépense supprimée avec succès.")
+            return list_depenses
+
+    print("Aucune dépense trouvée.")
+    return list_depenses
+
+
+def modifier_depense(list_depenses, numero):
+    for depense in list_depenses:
+        if depense['numero'] == numero:
+
+            choix = input(
+                "Quelle information voulez-vous modifier ?\n"
+                "1- Montant\n"
+                "2- Catégorie\n"
+                "3- Date\n"
+                "4- Description\n"
+            )
+
+            if choix == '1':
+                depense['montant'] = float(input("Nouveau montant : "))
+
+            elif choix == '2':
+                depense['categorie'] = input("Nouvelle catégorie : ")
+
+            elif choix == '3':
+                depense['date'] = input("Nouvelle date : ")
+
+            elif choix == '4':
+                depense['description'] = input("Nouvelle description : ")
+
+            else:
+                print("Choix invalide.")
+                return list_depenses
+
+            print("Dépense modifiée avec succès.")
+            return list_depenses
+
+    print("Aucune dépense trouvée.")
+    return list_depenses
+
 list_depenses = []
 
 depense = {
@@ -15,5 +58,5 @@ depense = {
 }
 
 print(ajouter_depense(list_depenses,depense))
-print(supprimer_depense(list_depenses,depense))
+print(modifier_depense(list_depenses,1))
 print(list_depenses)
