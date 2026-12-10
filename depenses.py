@@ -52,22 +52,41 @@ def afficher_depense(list_depenses):
         print("Aucune dépense enregistrée.")
     else:
         for depense in list_depenses:
-            print("\n------ DÉPENSE N°", depense['numero'], "------")
+            print("\n------ DÉPENSE N", depense['numero'], "------")
             print(f"Montant : {depense['montant']} $")
             print(f"Catégorie : {depense['categorie']}")
             print(f"Date : {depense['date']}")
             print(f"Description : {depense['description']}")
 
-list_depenses = []
+def rechercher_depense(list_depenses,numero):
+    if not list_depenses:
+        print(f"la depense numero {numero} n'existe pas ")
+    else:
+        trouve = False
+        for i  in range(len(list_depenses)):
+            if list_depenses[i]['numero'] == numero:
+                print(f" la depense numero {numero} est a l'indice {i} de la liste")
+                trouve = True
+                break
+        if not trouve:
+            print(f"la depense numero {numero} n'existe pas ")
 
-depense = {
-    "numero": 1,
-    "montant": 45.50,
-    "categorie": "Transport",
-    "date": "2026-12-01",
-    "description": "Essence"
-}
 
-print(ajouter_depense(list_depenses,depense))
-#print(modifier_depense(list_depenses,1))
-print(afficher_depense(list_depenses))
+list_depenses = [
+    {
+        "numero": 1,
+        "montant": 45.50,
+        "categorie": "Transport",
+        "date": "2026-12-01",
+        "description": "Essence"
+    },
+    {
+        "numero": 2,
+        "montant": 25.00,
+        "categorie": "Alimentation",
+        "date": "2026-12-02",
+        "description": "Courses"
+    }
+]
+
+rechercher_depense(list_depenses,2)
