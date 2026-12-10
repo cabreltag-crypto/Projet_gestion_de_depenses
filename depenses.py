@@ -1,3 +1,5 @@
+from datetime import datetime
+
 def ajouter_depense(list_depenses,depense):
     list_depenses.append(depense)
     return list_depenses
@@ -86,7 +88,7 @@ def filtrer_par_montant(list_depenses, montant_min, montant_max):
             depenses_trouvees.append(depense)
 
     return depenses_trouvees
-from datetime import datetime
+
 
 def filtrer_par_periode(list_depenses, date_debut, date_fin):
     depenses_trouvees = []
@@ -141,17 +143,3 @@ def total_depenses_par_categorie(list_depenses):
             statistiques[categorie] = montant
 
     return statistiques
-
-list_depenses = [
-    {"numero": 1, "montant": 45.50, "categorie": "Transport"},
-    {"numero": 2, "montant": 25, "categorie": "Alimentation"},
-    {"numero": 3, "montant": 80, "categorie": "Transport"},
-    {"numero": 4, "montant": 15, "categorie": "Loisirs"}
-]
-print("Montant total :", montant_total_depenses(list_depenses), "$")
-
-print("Dépense moyenne :", depense_moyenne(list_depenses), "$")
-
-print("Dépense la plus élevée :", depense_plus_elevee(list_depenses))
-
-print("Total par catégorie :", total_depenses_par_categorie(list_depenses))
