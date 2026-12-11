@@ -1,3 +1,5 @@
+import json
+
 def saisir_infos(user):
     while True:
         nom = input("Entrez votre nom : ").strip().lower()
@@ -107,3 +109,10 @@ def modifier_infos(user):
             print(f"Aurevoir {user['nom']} ")
             ops = False
     return user
+
+ # sauvegarder utilisateur
+def sauvegarder_utilisateur(user):
+    with open("utilisateur.json", "w", encoding="utf-8") as fichier:
+        json.dump(user, fichier, indent=4, ensure_ascii=False)
+
+    print("Informations utilisateur sauvegardées avec succès.")
