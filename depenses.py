@@ -1,4 +1,5 @@
 from datetime import datetime
+import json
 
 def ajouter_depense(list_depenses,depense):
     list_depenses.append(depense)
@@ -143,3 +144,10 @@ def total_depenses_par_categorie(list_depenses):
             statistiques[categorie] = montant
 
     return statistiques
+
+# sauvegarer depense
+def sauvegarder_depenses(list_depenses):
+    with open("depenses.json", "w", encoding="utf-8") as fichier:
+        json.dump(list_depenses, fichier, indent=4, ensure_ascii=False)
+
+    print("Les dépenses ont été sauvegardées avec succès.")
