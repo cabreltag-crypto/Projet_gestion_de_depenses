@@ -1,0 +1,17 @@
+{
+    "utilisateur": {
+        "nom": "nadou",
+        "prenom": "nadine",
+        "age": 20,
+        "courriel": "nadine@email.com"
+    },
+    "depenses": [
+        {
+            "numero": 1,
+            "montant": 45.5,
+            "categorie": "Transport",
+            "date": "2026-12-01",
+            "description": "Essence"
+        }
+    ]
+}

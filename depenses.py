@@ -144,27 +144,3 @@ def total_depenses_par_categorie(list_depenses):
             statistiques[categorie] = montant
 
     return statistiques
-
-# sauvegarer depense
-def sauvegarder_depenses(list_depenses):
-    with open("depenses.json", "w", encoding="utf-8") as fichier:
-        json.dump(list_depenses, fichier, indent=4, ensure_ascii=False)
-
-    print("Les dépenses ont été sauvegardées avec succès.")
-
-# charger depenses
-def charger_depenses():
-    try:
-        with open("depenses.json", "r", encoding="utf-8") as fichier:
-            list_depenses = json.load(fichier)
-
-        print("Les dépenses ont été chargées avec succès.")
-        return list_depenses
-
-    except FileNotFoundError:
-        print("Aucun fichier de dépenses trouvé. Une nouvelle liste sera créée.")
-        return []
-
-    except json.JSONDecodeError:
-        print("Le fichier JSON est invalide.")
-        return []

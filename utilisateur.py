@@ -109,27 +109,3 @@ def modifier_infos(user):
             print(f"Aurevoir {user['nom']} ")
             ops = False
     return user
-
- # sauvegarder utilisateur
-def sauvegarder_utilisateur(user):
-    with open("utilisateur.json", "w", encoding="utf-8") as fichier:
-        json.dump(user, fichier, indent=4, ensure_ascii=False)
-
-    print("Informations utilisateur sauvegardées avec succès.")
-
-# charger infos de l utilisateur
-def charger_utilisateur():
-    try:
-        with open("utilisateur.json", "r", encoding="utf-8") as fichier:
-            user = json.load(fichier)
-
-        print("Informations utilisateur chargées avec succès.")
-        return user
-
-    except FileNotFoundError:
-        print("Aucun fichier utilisateur trouvé.")
-        return {}
-
-    except json.JSONDecodeError:
-        print("Le fichier JSON est vide ou contient des données invalides.")
-        return {}

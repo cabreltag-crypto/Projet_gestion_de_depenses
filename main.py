@@ -14,45 +14,7 @@ from depenses import (
     total_depenses_par_categorie
 )
 from utilisateur import saisir_infos, modifier_infos, afficher_infos
-
-
-user = {
-    "prenom": "Nadine",
-    "nom": "Nadou",
-    "age": 20,
-    "courriel": "nadine.nadou@email.com"
-}
-
-list_depenses = [
-    {
-        "numero": 1,
-        "montant": 45.50,
-        "categorie": "Transport",
-        "date": "2026-12-01",
-        "description": "Essence"
-    },
-    {
-        "numero": 2,
-        "montant": 25.00,
-        "categorie": "Alimentation",
-        "date": "2026-12-03",
-        "description": "Courses"
-    },
-    {
-        "numero": 3,
-        "montant": 80.00,
-        "categorie": "Transport",
-        "date": "2026-12-05",
-        "description": "Réparation voiture"
-    },
-    {
-        "numero": 4,
-        "montant": 15.00,
-        "categorie": "Loisirs",
-        "date": "2026-12-10",
-        "description": "Cinéma"
-    }
-]
+from persistance import sauvegarder_donnees, charger_donnees
 
 
 # Gestion du profil utilisateur
@@ -82,7 +44,7 @@ def gerer_profil(utilisateur):
 
 
 # Ajouter une dépense
-def ajouter():
+def ajouter(list_depenses):
 
     try:
         montant = float(input("Entrez le montant de la dépense : "))
@@ -130,7 +92,7 @@ def ajouter():
 
 
 # Modifier une dépense
-def modifier():
+def modifier(list_depenses):
 
     try:
         numero = int(input("Entrez le numéro de la dépense à modifier : "))
@@ -141,7 +103,7 @@ def modifier():
 
 
 # Supprimer une dépense
-def supprimer():
+def supprimer(list_depenses):
 
     try:
         numero = int(input("Entrez le numéro de la dépense à supprimer : "))
@@ -152,7 +114,7 @@ def supprimer():
 
 
 # Rechercher une dépense
-def rechercher():
+def rechercher(list_depenses):
 
     try:
         numero = int(input("Entrez le numéro de la dépense à rechercher : "))
@@ -163,7 +125,7 @@ def rechercher():
 
 
 # Filtrer les dépenses
-def filtrer():
+def filtrer(list_depenses):
 
     while True:
 
@@ -234,7 +196,7 @@ def filtrer():
 
 
 # Afficher les statistiques
-def afficher_statistiques():
+def afficher_statistiques(list_depenses):
 
     if not list_depenses:
         print("Aucune dépense disponible pour les statistiques.")
@@ -263,7 +225,9 @@ def afficher_statistiques():
 def main():
 
     continuer = True
-
+    user, list_depenses = charger_donnees()
+    if not user:
+        user = saisir_infos({})
     while continuer:
 
         print("\n===== Gestion des dépenses personnelles =====")
@@ -284,28 +248,28 @@ def main():
             gerer_profil(user)
 
         elif choix == "2":
-            ajouter()
+            ajouter(list_depenses)
 
         elif choix == "3":
-            modifier()
+            modifier(list_depenses)
 
         elif choix == "4":
-            supprimer()
+            supprimer(list_depenses)
 
         elif choix == "5":
             afficher_depense(list_depenses)
 
         elif choix == "6":
-            rechercher()
+            rechercher(list_depenses)
 
         elif choix == "7":
-            filtrer()
+            filtrer(list_depenses)
 
         elif choix == "8":
-            afficher_statistiques()
+            afficher_statistiques(list_depenses)
 
         elif choix == "9":
-            print("La sauvegarde sera implémentée ultérieurement.")
+            sauvegarder_donnees(user,list_depenses)
 
         elif choix == "0":
             print("Au revoir !")
@@ -313,8 +277,6 @@ def main():
 
         else:
             print("Choix invalide. Veuillez réessayer.")
-
-
 
 if __name__ == "__main__":
     main()
