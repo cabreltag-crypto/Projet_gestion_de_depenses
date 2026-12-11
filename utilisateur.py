@@ -1,9 +1,3 @@
-utilisateur = {
-    'nom': 'Max',
-    'prenom': 'Karl',
-    'age': 20,
-    'courriel': 'karl@email.com'
-}
 def saisir_infos(user):
     while True:
         nom = input("Entrez votre nom : ").strip().lower()
@@ -72,8 +66,9 @@ def modifier_infos(user):
                     print("Le nom doit etre alphanumerique.")
                 else:
                     user['nom'] = new_nom
+                    print('nom  d utilisateur modifie avec succes')
                     break
-                print('nom  d utilisateur modifie avec succes')
+
         elif choix == 2:
             while True:
                 new_prenom = input("Entrez votre nouveau prenom : ").strip().lower()
@@ -81,8 +76,9 @@ def modifier_infos(user):
                     print("Le prenom doit etre alphanumerique.")
                 else:
                     user['prenom'] = new_prenom
+                    print('prenom modifie avec succes')
                     break
-                print('prenom modifie avec succes')
+
         elif choix == 3:
             while True:
                 try:
@@ -91,20 +87,22 @@ def modifier_infos(user):
                         print("L'âge doit être positif.")
                     else:
                         user['age'] = new_age
+                        print('age modifie avec succes')
                         break
                 except ValueError:
                     print("Veuillez entrer un âge valide.")
 
-                print('age modifie avec succes')
+
         elif choix == 4:
             while True:
                 courriel = input("Entrez votre courriel : ").strip().lower()
-                if "@" not in courriel or "." not in courriel:
+                if "@" not in courriel or "." not in courriel or courriel.startswith("@") or courriel.endswith("."):
                     print("Le courriel doit contenir un '@' et un '.' ")
                 else:
                     user['courriel'] = courriel
+                    print('adresse modifie avec succes')
                     break
-                print('adresse modifie avec succes')
+
         else:
             print(f"Aurevoir {user['nom']} ")
             ops = False
